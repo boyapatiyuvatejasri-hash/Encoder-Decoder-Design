@@ -1,0 +1,35 @@
+`timescale 1ns/1ps
+
+module tb_encoder_decoder;
+
+reg [7:0] encoder_in;
+wire [2:0] encoder_out;
+
+reg [2:0] decoder_in;
+wire [7:0] decoder_out;
+
+encoder enc(
+    .in(encoder_in),
+    .out(encoder_out)
+);
+
+decoder dec(
+    .in(decoder_in),
+    .out(decoder_out)
+);
+
+initial begin
+    encoder_in = 8'b00000001;
+    #10 encoder_in = 8'b00000010;
+    #10 encoder_in = 8'b00000100;
+    #10 encoder_in = 8'b00001000;
+
+    decoder_in = 3'b000;
+    #10 decoder_in = 3'b001;
+    #10 decoder_in = 3'b010;
+    #10 decoder_in = 3'b011;
+
+    #20 $finish;
+end
+
+endmodule
